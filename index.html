@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Multiplication Mastery</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🎯 Multiplication Mastery</h1>
+            <div class="score-board">
+                <div class="score">Score: <span id="score">0</span></div>
+                <div class="streak">Streak: <span id="streak">0</span></div>
+                <div class="lives">Lives: <span id="lives">❤️❤️❤️</span></div>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <div class="problem-card">
+                <div class="problem">
+                    <span id="num1">3</span>
+                    <span class="operator">×</span>
+                    <span id="num2">7</span>
+                    <span class="equals">=</span>
+                    <input type="number" id="answer" placeholder="?" maxlength="3">
+                </div>
+                
+                <div class="buttons">
+                    <button id="submit-btn" onclick="checkAnswer()">Check Answer! 🚀</button>
+                    <button id="skip-btn" onclick="skipProblem()">Skip ⏭️</button>
+                </div>
+                
+                <div class="feedback" id="feedback"></div>
+            </div>
+
+            <div class="progress-section">
+                <div class="level-info">
+                    <h3>Level <span id="level">1</span></h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress"></div>
+                    </div>
+                </div>
+                
+                <div class="table-practice">
+                    <h4>Practicing:</h4>
+                    <div class="practice-tables" id="practice-tables">
+                        <span class="table-badge active">1×</span>
+                        <span class="table-badge">2×</span>
+                        <span class="table-badge">3×</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achievements" id="achievements">
+                <!-- Achievement badges appear here -->
+            </div>
+        </div>
+
+        <div class="game-over hidden" id="game-over">
+            <h2>🎉 Great Job!</h2>
+            <div class="final-score">
+                <p>Final Score: <span id="final-score">0</span></p>
+                <p>Best Streak: <span id="best-streak">0</span></p>
+                <p>Problems Solved: <span id="problems-solved">0</span></p>
+            </div>
+            <button onclick="restartGame()">Play Again! 🎮</button>
+        </div>
+
+        <div class="instructions">
+            <button id="help-btn" onclick="toggleInstructions()">❓ Help</button>
+            <div class="instructions-panel hidden" id="instructions-panel">
+                <h3>How to Play:</h3>
+                <ul>
+                    <li>🎯 Solve multiplication problems to earn points</li>
+                    <li>⭐ Get answers right in a row for streak bonuses</li>
+                    <li>❤️ You have 3 lives - don't make too many mistakes!</li>
+                    <li>🆙 Level up to unlock harder tables</li>
+                    <li>🏆 Earn achievement badges for your progress</li>
+                </ul>
+                <button onclick="toggleInstructions()">Got it! ✅</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
